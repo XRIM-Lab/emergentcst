@@ -1,1 +1,480 @@
-Hello World
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Emergent Experience</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 3vw 5vh;
+        background: url("assets-11.jpg") center / cover fixed no-repeat;
+      }
+
+      header {
+        width: calc(100% + 6vw);
+        margin-bottom: 4vh;
+        padding: 1rem 3vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        background: url("assets-09.jpg") center / cover no-repeat;
+      }
+
+      h1 {
+        margin: 0;
+        color: #24202b;
+        font-family: Arial, sans-serif;
+        font-size: clamp(1.25rem, 1.25vw, 1rem);
+        font-weight: 700;
+      }
+
+      .poster {
+        display: block;
+        width: min(100%, 900px);
+        max-height: 84vh;
+        object-fit: contain;
+        box-shadow: 0 12px 40px rgb(0 0 0 / 25%);
+      }
+
+      .zoom-invite {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.9rem;
+        width: min(100%, 900px);
+        margin-top: 1.5rem;
+        padding: 0;
+        color: #24202b;
+        font-family: Arial, sans-serif;
+        background: transparent;
+      }
+
+      .zoom-qr {
+        display: block;
+        width: clamp(72px, 10vw, 110px);
+        height: auto;
+      }
+
+      .zoom-event {
+        width: min(100%, 900px);
+        margin: 1.5rem 0 0;
+        color: #24202b;
+        font-family: Arial, sans-serif;
+        font-size: clamp(1rem, 1vw, 1.75rem);
+        font-weight: 700;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      .zoom-invite p {
+        margin: 0;
+        font-size: clamp(1rem, 2vw, 1.25rem);
+      }
+
+      .poster-title {
+        margin: 5rem 0 0;
+        color: #24202b;
+        font-family: Arial, sans-serif;
+        font-size: clamp(1.25rem, 2vw, 1.75rem);
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .intro {
+        width: min(100%, 900px);
+        margin-top: 1.5rem;
+        color: #24202b;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+      }
+
+      .intro p {
+        margin: 0 0 1rem;
+      }
+
+      .intro .citation {
+        font-size: 0.9em;
+      }
+
+      .session-schedule {
+        width: min(100%, 900px);
+        margin-top: 1.5rem;
+        color: #24202b;
+        font-family: Arial, sans-serif;
+      }
+
+      .schedule-item {
+        padding: clamp(1rem, 3vw, 1.5rem);
+        background: rgb(255 255 255 / 90%);
+      }
+
+      .schedule-item + .schedule-item {
+        margin-top: 1.5rem;
+      }
+
+      .schedule-label {
+        margin: 0 0 0.4rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .schedule-speaker {
+        margin: 0 0 1rem;
+        font-size: clamp(1.2rem, 1.2vw, 1.2rem);
+        font-weight: 700;
+      }
+
+      .schedule-section-title {
+        margin: 1.25rem 0 0.4rem;
+        font-size: 1.05rem;
+      }
+
+      .schedule-item p:not(.schedule-label) {
+        margin: 0 0 1rem;
+        line-height: 1.7;
+      }
+
+      .schedule-item p:last-child {
+        margin-bottom: 0;
+      }
+
+      .organizers {
+        width: min(100%, 900px);
+        margin-top: 1.5rem;
+        color: #24202b;
+        font-family: Arial, sans-serif;
+      }
+
+      .organizer {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 1.25rem;
+        background: linear-gradient(rgb(255 255 255 / 50%), rgb(255 255 255 / 50%)), url("assets-07.jpg") center / cover no-repeat;
+      }
+
+      .invited-speakers .organizer {
+        background: linear-gradient(rgb(255 255 255 / 50%), rgb(255 255 255 / 50%)), url("assets-06.jpg") center / cover no-repeat;
+      }
+
+      .organizer-photo {
+        width: 120px;
+        height: 120px;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .organizer-details {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .organizer-name {
+        margin: 0 0 0.35rem;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 700;
+      }
+
+      .organizer-role {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 300;
+        line-height: 1.5;
+      }
+
+      .organizer-bio {
+        margin-top: 0.75rem;
+      }
+
+      .organizer-bio summary {
+        display: grid;
+        width: 2rem;
+        height: 2rem;
+        place-items: center;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .organizer-bio summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .organizer-bio summary::before {
+        content: "+";
+        font-size: 1.5rem;
+        line-height: 1;
+      }
+
+      .organizer-bio[open] summary::before {
+        content: "−";
+      }
+
+      .organizer-bio p {
+        margin: 0.75rem 0 0;
+        line-height: 1.6;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .bof-logo {
+        display: block;
+        width: min(20vw, 140px);
+        max-height: 90px;
+        object-fit: contain;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding-bottom: 3vh;
+        }
+
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          margin-bottom: 3vh;
+        }
+
+        h1 {
+          font-size: 1.1rem;
+        }
+
+        .bof-logo {
+          width: 96px;
+        }
+
+        .poster {
+          max-height: 75vh;
+        }
+
+        .poster-title {
+          margin-top: 1.5rem;
+          font-size: 1.25rem;
+        }
+
+        .organizer {
+          gap: 0.9rem;
+          padding: 1rem;
+        }
+
+        .organizer-photo {
+          width: 88px;
+          height: 88px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Creativity Support for AI-Driven Emergent Experience</h1>
+      <img class="bof-logo" src="BOF logo-white-10.png" alt="Birds of a Feather logo">
+    </header>
+    <img class="poster" src="pptintro-15.jpg" alt="Creativity Support for AI-Driven Emergent Experience">
+    <p class="zoom-event">Wednesday, 4:00pm - 6:00pm,<br>2 December 2026 GMT+8<br>Meeting Room 405, Level 4,<br>Kuala Lumpur Convention Centre</p>
+    <section class="zoom-invite" aria-label="Join via Zoom">
+      <img class="zoom-qr" src="BOFzoom.jpg" alt="Zoom participation QR code">
+      <p>Scan the code to participate via Zoom</p>
+    </section>
+    <h2 class="poster-title" id="intro-title">Introduction</h2>
+    <section class="intro" aria-labelledby="intro-title">
+      <p>Emergence in interactive art denotes an unanticipated new form that has appeared from the initial mark made by the artist, but which was not directly implied or predictable from that first mark (Seevinck 2017). Emergence can be driven by physical laws, procedural generation, and randomness. Modern Generative AI technology expands the ability of machines to produce emergence, but there is a lack of understanding of what it means to create interactive art.</p>
+      <p>This session focuses on supporting the creation of emergent experiences in interactive art, discussing what role GenAI can play, and what type of computational support can be provided. It will bring together perspectives from art practitioners and tool-makers to discuss a future research agenda for creativity support in this area. The tool developer perspective will introduce their perspectives from engineering systems for scaffolding emergent experience creation, such as organizing high-level rules to drive narrative generation during audience interactions. The artist perspective will focus on case studies, crafting AI, algorithms, visuals, text, sound, and installation to produce open-ended artwork. It will conclude with a roundtable discussion among the speakers and audience, with prompts such as: Do artists need bespoke tools for their emergent experience creation, or should the industry move toward standardized solutions? How does the concept of “creative asset” - traditionally being static - transform in emergent experience creation? Are creativity support tools in this area reinforcing existing artists' skills, or requiring new skills for artists?</p>
+      <p class="citation">Seevinck, Jennifer. <cite>Emergence in interactive art</cite>. Springer, 2017.</p>
+    </section>
+
+    <h2 class="poster-title" id="organizers-title">Organizers</h2>
+    <section class="organizers" aria-labelledby="organizers-title">
+      <article class="organizer">
+        <img class="organizer-photo" src="smallyoyoyo.jpg" alt="Yoyo Zhen Wu">
+        <div class="organizer-details">
+          <h3 class="organizer-name">Yoyo Zhen Wu</h3>
+          <p class="organizer-role">Session initiator and organizer, PhD candidate at Hong Kong University of Science and Technology, Division of Intergrative Systems and Design</p>
+          <details class="organizer-bio">
+            <summary><span class="visually-hidden">More about Yoyo Zhen Wu</span></summary>
+            <p>Zhen Wu (Yoyo) is a researcher, designer, and artist in interactive systems, with an interest in sensorial interface and emergent interactive art. She is a PhD candidate at the Hong Kong University of Science and Technology, where her research focuses on crafting emergent, artistic experiences that are embedded in ubiquitous sensing systems. She develops generative data-driven art systems across various media – digital games, textiles, performance, and installation. She also creates AI-driven creativity support tools for emergent art. Her artwork has been exhibited at Ars Electronica Linz, Dutch Design Week, Czong Institute for Contemporary Art (CICA) Korea, DIS Art Gallery, Shenzhen Pingshan Art Museum, and Shenzhen Longcheng Creativity Community. She serves as an associate chair and reviewer for conferences such as ACM CHI, CHI-Play, IUI, C&C, and SIGGRAPH Asia Art. 
+Personal Website: https://zhenyoyo.github.io/ </p>
+          </details>
+        </div>
+      </article>
+    </section>
+
+        <section class="organizers" aria-labelledby="organizers-title">
+      <article class="organizer">
+        <img class="organizer-photo" src="tristan4.jpg" alt="Tristan Braud">
+        <div class="organizer-details">
+          <h3 class="organizer-name">Tristan Braud</h3>
+          <p class="organizer-role">Session moderator, Assistant Professor at Hong Kong University of Science and Technology, Division of Intergrative Systems and Design</p>
+          <details class="organizer-bio">
+            <summary><span class="visually-hidden">More about Tristan Braud</span></summary>
+            <p>Dr. Tristan Braud is an Assistant Professor in the Division of Integrative Systems and Design at the Hong Kong University of Science and Technology (HKUST), where he leads the Extended Reality and Immersive Media Lab (XRIM Lab). His research explores the intersection between pervasive computing and human-centred systems design, leveraging extended reality as its primary medium. As part of his research, Dr. Braud actively explores the intersection between technology and artistic expression through several projects that integrate sensing, AI, and extended reality into installations and performances.  </p>
+          </details>
+        </div>
+      </article>
+    </section>
+
+
+
+        <h2 class="poster-title" id="invited-speakers-title">Invited Speakers</h2>
+    <section class="organizers invited-speakers" aria-labelledby="invited-speakers-title">
+      <article class="organizer">
+        <img class="organizer-photo" src="AN.jpg" alt="An">
+        <div class="organizer-details">
+          <h3 class="organizer-name">Alina Nazmeeva</h3>
+          <p class="organizer-role">Assistant Professor of Computation at UIUC School of Architecture</p>
+          <details class="organizer-bio">
+            <summary><span class="visually-hidden">More about Alina</span></summary>
+            <p>Alina Nazmeeva is a media artist and educator working with physical installation, digital simulation, AI and extended reality to investigate the spatial, material, and political implications of technologies and infrastructures, both emergent and established. Her practice is driven by a central question: what emerges when technology is understood not as an abstract toolset, but as a spatial, historical, and political medium—one that organizes how bodies move, how spaces are imagined, and how certain futures come to feel inevitable? Her work has been exhibited internationally, including at the Venice Biennale of Architecture, the Architecture + Design Museum in Los Angeles, the Beall Center for Art + Technology, SIGGRAPH, ISEA, IEEE VR and in major art and design festivals such as DA Z (Zurich), Slamdance (Los Angeles), HKWalls (Hong Kong), Collectible (NYC and Brussels), Maison Objet (Hong Kong), and Alcova Milano. She has presented at Harvard GSD, Parsons, Duke University, Shanghai Institute of Visual Art, Seoul National University and Hong Kong University of Science and Technology (Guangzhou). She holds a Master’s degree from MIT SA+P and  was awarded fellowships at Art Omi, University of Michigan, Canadian Centre for Architecture, Strelka Institute and Monira Foundation. She is currently an Assistant Professor of Computation at UIUC School of Architecture.
+</p>
+          </details>
+
+        </div>
+      </article>
+    </section>
+
+        <section class="organizers invited-speakers" aria-labelledby="invited-speakers-title">
+      <article class="organizer">
+        <img class="organizer-photo" src="yuqian.jpg" alt="yuqian">
+        <div class="organizer-details">
+          <h3 class="organizer-name">Yuqian (Uchan) Sun</h3>
+          <p class="organizer-role">Director, Ada Eden</p>
+          <details class="organizer-bio">
+            <summary><span class="visually-hidden">More about Yuqian (Uchan) Sun</span></summary>
+            <p>Dr. Yuqian (Uchan) Sun, also known as CheeseTalk, is an artist and AI researcher, a former creative researcher at Midjourney, and the director of the indie game Book of Infinity: 1001 Nights. She studied Information Design at Tsinghua University’s Academy of Arts & Design, earned a master’s degree from Goldsmiths, University of London, and holds a PhD from the Royal College of Art.
+With over seven years of experience in AI and human–computer interaction, Yuqian uses chatbots as a core medium to explore conversational AI across art and games. Her research and creative work have appeared at SIGGRAPH, NeurIPS Creative Art, the CVPR Art Gallery, and in New York’s Times Square.  
+Yuqian received a Red Dot Design Award and the Lumen Prize in 2024. Her work has also been nominated for awards at IndiePlay, A MAZE. / Berlin, and Ars Electronica. She spoke at GDC in 2025 and 2026, was an invited speaker at NVIDIA GTC, and serves as an advisor to Stanford Institute for Human-Centered AI.
+Google scholar: https://scholar.google.com/citations?user=6kg7oFMAAAAJ&hl=en
+Personal Website: https://fakecheese.me/
+            </p>
+        </div>
+      </article>
+    </section>
+
+            <section class="organizers invited-speakers" aria-labelledby="invited-speakers-title">
+      <article class="organizer">
+        <img class="organizer-photo" src="marty.jpg" alt="marty">
+        <div class="organizer-details">
+          <h3 class="organizer-name">Marty Miller</h3>
+          <p class="organizer-role">Critical Visual Theorist X Artist & Researcher, University of Lapland</p>
+          <details class="organizer-bio">
+            <summary><span class="visually-hidden">Marty</span></summary>
+            <p>Marty Miller is an artist and postdoctoral researcher in the Lapland User Experience (LUX) research group at the University of Lapland, Finland. He completed his PhD in Design at The Hong Kong Polytechnic University on the subculture of found-photo collectors, followed by a postdoctoral fellowship at City University of Hong Kong's Centre for Applied Computing and Interactive Media. He has exhibited work on photographs of contested authorship and ownership since 2017, and he applies visual sociology methods in immersive environments so that people reflect on how they use systems intentionally. His writing, including a sole-authored Convergence article on screenshots as multistable metapictures, examines how pictures signify the processes that produced them. Papers on his immersive systems, in which groups use generative AI to remember shared places, have appeared at ACM DIS 2025, SIGGRAPH ASIA 2025, and the SIGGRAPH 2026 Immersive Pavilion. He is currently developing his next system from 3DGS captures to elicit awareness of how memory morphs through constant recall.
+            </p>
+        </div>
+      </article>
+    </section>
+
+                <section class="organizers invited-speakers" aria-labelledby="invited-speakers-title">
+      <article class="organizer">
+        <img class="organizer-photo" src="max.jpg" alt="marty">
+        <div class="organizer-details">
+          <h3 class="organizer-name">Max Kreminski</h3>
+          <p class="organizer-role">Assistant Professor, Cornell Tech</p>
+          <details class="organizer-bio">
+            <summary><span class="visually-hidden">Max</span></summary>
+            <p> </p>
+        </div>
+      </article>
+    </section>
+
+
+
+      <h2 class="poster-title" id="schedule-title">Session schedule</h2>
+    <section class="session-schedule" aria-labelledby="schedule-title">
+      <article class="schedule-item">
+        <p class="schedule-label">Talk 1</p>
+        <h3 class="schedule-speaker">Yoyo Zhen Wu: Crafting the Unknown: embodied artistic process in GenAI emergent systems</h3>
+        <p>In this talk, I will introduce the crafting process in my emergent AI systems. I view GenAI as clay: GenAI is not a tool that directly provides answers, but rather a material that needs to be crafted. Before it is crystallized into an emergent system, the process is filled with embodied activities, such as understanding data, exploratory activities that inform pipeline design, designing datasets through hand crafting and bodystorming.</p>
+        <p>However, a key obstacle emerges: the more open-ended the system is, the more likely the artist’s creative process becomes invisible to users during their interactions. I will discuss the barriers observed during my audiences/users‘ interaction. I propose that when the “black box” nature of AI systems render the creative process invisible, it is crucial to preserve traces of that process and present them to the audience. From this, I introduce a research question for the future field of creative support: how to organically represent the artist’s creative process within generative systems, making them visible to the audience?</p>
+      </article>
+      <article class="schedule-item">
+        <p class="schedule-label">Talk 2</p>
+        <h3 class="schedule-speaker">Alina Nazmeeva</h3>
+        <p>TO BE UPDATED</p>
+      </article>
+      <article class="schedule-item">
+        <p class="schedule-label">Talk 3</p>
+        <h3 class="schedule-speaker">Yuqian (Uchan) Sun: Endless Frame Tales in 1001 Nights: Character-Centered Creativity Support</h3>
+        <p>How can a system sustain the structure of the 1001 Nights (Arabian Nights), a frame tale that breaks off each night on a cliffhanger and resumes the following night, indefinitely? And how can players who are not professional writers author such a serialized story?</p>
+        <p>We present two coupled systems from the indie game Book of Infinity: 1001 Nights, an LLM-driven storytelling game. A character system treats player-named characters as persistent creative assets: their identities and relationships carry across nights, giving the story continuity without a fixed script. A hook system ends each night by deriving short, forward-looking hooks from these existing characters and relationships; the player commits to one, and the next night opens from it.</p>
+        <p>Rather than judging the quality of the writing, the system evaluates the narrative moves players choose, which lowers the barrier to sustained authorship.</p>
+      </article>
+      <article class="schedule-item">
+        <p class="schedule-label">Talk 4</p>
+        <h3 class="schedule-speaker">Marty Miller: Prompt or Prosthetic? Seeing Memory at Work in Generated Space</h3>
+
+        <h4 class="schedule-section-title">1. Text, image and memory</h4>
+        <p>1.1 Texts and images help people recall the past, yet they can also supply memories of events people did not live through (Wade et al., 2002; Landsberg, 2004).</p>
+        <p>1.2 In my systems, spoken memories are transcribed and rewritten as instructions for an image model. A generated detail therefore indexically signifies the words and pipeline that produced it (Miller, 2024).</p>
+
+        <h4 class="schedule-section-title">2. What emerges</h4>
+        <p>2.1 What the model returns differs from what each person meant. I locate emergence in that gap.</p>
+        <p>2.2 Within it, attention can shift among three readings of a detail. It can be read as part of the place, as a generated picture, or as someone's words presented by a model, the registers I described through the duck-rabbit (Miller, 2024).</p>
+        <p>2.3 These shifts can produce reflexive awareness of how the system and other people shape one's recall, a form of second-order observation (Luhmann, 1993; Böök, 1999).</p>
+        <p>2.4 I argue that whether this inherently critical awareness emerges shapes whether a detail works as a memory prompt or becomes a memory prosthetic (Landsberg, 2004).</p>
+
+        <h4 class="schedule-section-title">3. Memory mechanisms</h4>
+        <p>3.1 Source monitoring, the judgment of where a memory came from, links each reading to later recall (Johnson &amp; Raye, 1981; Johnson et al., 1993).</p>
+        <p>3.2 Read as part of the place, a detail carries the sensory and contextual detail people use to judge a memory as perceived, which invites misattributing it to the place.</p>
+        <p>3.3 Seen during recall, it may be incorporated into the original memory. Reconsolidation is one possible mechanism (Hupbach et al., 2007), although its reliability in humans is debated (Hardwicke et al., 2016).</p>
+        <p>3.4 In groups, a detail may spread through social contagion (Roediger et al., 2001) or be affirmed as a shared reality (Echterhoff et al., 2009). Checks against others' memories or archival photographs can therefore confirm a detail or replace memory.</p>
+        <p>3.5 Read as someone's words presented by a model, a detail keeps its source in view.</p>
+
+        <h4 class="schedule-section-title">4. Stage one, Blue House, Hong Kong (2025)</h4>
+        <p>4.1 Nineteen residents typed prompts for areas of a four-meter panorama and placed the printed results back onto it (Miller et al., 2025).</p>
+        <p>4.2 "Kung Fu Master" returned a generic figure. One resident asked the others what the old master's style was called.</p>
+        <p>4.3 A street seller appeared in a Vietnam-style hat. Three residents added "an old Hong Kong rattan hat" to the prompt and placed the new head over the original.</p>
+        <p>4.4 A later 360° theater tinted the five areas residents had edited together.</p>
+
+        <h4 class="schedule-section-title">5. Stage two, Reframe, Hong Kong (2026)</h4>
+        <p>5.1 A group shares a 360° photograph in virtual reality (Miller &amp; Yohannes, 2026). A participant points and speaks.</p>
+        <p>5.2 Whisper transcribes the speech for review, and a language model condenses it into an instruction participants do not see. The patch appears to the whole group at once, without attribution.</p>
+        <p>5.3 In spring 2026, 31 participants made 606 requests at four sites, each containing a local copy such as a mural (Miller, under review).</p>
+        <p>5.4 In 60 remarks, participants discussed how the models had translated their words. Yet at an island mural, two participants in sessions nine days apart could no longer distinguish their additions from the painting.</p>
+
+        <h4 class="schedule-section-title">6. Stage three, Lapland (in development)</h4>
+        <p>6.1 Navigable 3D Gaussian splats of local places keep details over time.</p>
+        <p>6.2 A visitor's spoken description becomes an object at the spot they point to.</p>
+        <p>6.3 A later visitor's object nearby inherits its color and partial shape, more strongly at closer range. The earlier memory is then stored again with one word from the new request, a design informed by reconsolidation.</p>
+        <p>6.4 Unused memories fade, and a Reveal traces a changed object back to the memory that shaped it.</p>
+
+        <h4 class="schedule-section-title">7. Implications for creativity support</h4>
+        <p>7.1 Realism cuts both ways. Convincing details invite interaction, yet their sensory richness leads people to take them for part of the place.</p>
+        <p>7.2 Neither the detail nor the marking required by the EU AI Act indicates who described it (European Union, 2024, Art. 50).</p>
+        <p>7.3 Creativity support may therefore depend less on richer content than on keeping the gap between meant and made open enough for attention to shift.</p>
+        <p>7.4 A proposed follow-up study would return to the same groups a year later. It would examine which details remained prompts, which became prosthetics and which became hybrid memory, recalled as original by someone who knows it was generated.</p>
+      </article>
+      <article class="schedule-item">
+        <p class="schedule-label">Talk 5</p>
+        <h3 class="schedule-speaker">Max Kreminski</h3>
+        <p>TO BE UPDATED</p>
+      </article>
+    </section>
+
+
+
+  </body>
+</html>
